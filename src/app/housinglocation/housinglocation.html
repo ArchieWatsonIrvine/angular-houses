@@ -1,0 +1,6 @@
+<img class="listing-photo"
+[src]="housingLocation().photo"
+alt="Exterior photo of {{ housingLocation().name }}"        crossorigin/>
+<h2 class="listing-name">{{ housingLocation().name }}</h2>
+<p class="listing-city">{{ housingLocation().city }}, {{ housingLocation().state }}</p>
+<p class="listing-available-units">Available Units: {{ housingLocation().availableUnits }}</p>
