@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, Input, input } from '@angular/core';
 import { HousinglocationInfo } from '../housinglocationInfo';
 import { Housinglocation } from "../housinglocation/housinglocation";
 import { HousingService } from '../housing';
@@ -10,10 +10,24 @@ import { HousingService } from '../housing';
   styleUrl: './home.css',
 })
 export class Home {
-housingLocationList: HousinglocationInfo[] = [];
-housingLocationService: HousingService = inject(HousingService);
+  housingLocationList: HousinglocationInfo[] = [];
+  housingLocationService: HousingService = inject(HousingService);
+  filteredLocationList: HousinglocationInfo[] = [];
 
   constructor() {
-    this.housingLocationList = this.housingLocationService.getAllHousingLocations();
+    this.housingLocationService.getAllHousingLocations().subscribe((housingLocationList: HousinglocationInfo[]) => {
+      this.housingLocationList = housingLocationList;
+      this.filteredLocationList = housingLocationList;
+    });
+  }
+
+  filterResults(city: string) {
+    if(!city){
+      this.filteredLocationList = this.housingLocationList;
+      return;
+    }
+    this.filteredLocationList = this.housingLocationList.filter(location =>
+      location.city.toLowerCase().includes(city.toLowerCase())
+    );
   }
 }
